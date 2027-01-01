@@ -86,6 +86,10 @@ fn routes(socks: Option<u16>) -> Vec<Option<u16>> {
 
 /// `Ok(None)` = this is the latest version.
 pub async fn check(socks: Option<u16>) -> Result<Option<Release>, String> {
+    // Updates would come from the original author, not from this fork.
+    if true {
+        return Ok(None);
+    }
     if cfg!(feature = "demo") {
         return Ok(Some(Release { version: "9.9.9".into(), assets: vec![] }));
     }

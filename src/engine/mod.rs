@@ -255,7 +255,7 @@ pub enum Kind {
 impl Kind {
     // Display order for the Type menu; `code()`/`from_code()` below are the persisted values and don't change
     // when this order changes. Direct and Mitm sit between Tor and Opera.
-    pub const ALL: [Kind; 13] = [Kind::Tor, Kind::Direct, Kind::Mitm, Kind::Lantern, Kind::Windscribe, Kind::Opera, Kind::Veepn, Kind::Aether, Kind::Psiphon, Kind::Firefox, Kind::Custom, Kind::Auto, Kind::Proton];
+    pub const ALL: [Kind; 7] = [Kind::Tor, Kind::Direct, Kind::Aether, Kind::Psiphon, Kind::Custom, Kind::Auto, Kind::Proton];
 
     pub fn name(self) -> &'static str {
         match self {
@@ -301,18 +301,18 @@ impl Kind {
 
     fn from_code(s: &str) -> Kind {
         match s {
-            "1" => Kind::Opera,
-            "2" => Kind::Veepn,
+            "1" => Kind::Tor,
+            "2" => Kind::Tor,
             "3" => Kind::Aether,
             "4" => Kind::Psiphon,
             "5" => Kind::Auto,
-            "6" => Kind::Firefox,
+            "6" => Kind::Tor,
             "7" => Kind::Direct,
-            "8" => Kind::Mitm,
+            "8" => Kind::Tor,
             "9" => Kind::Custom,
             "10" => Kind::Proton,
-            "11" => Kind::Lantern,
-            "12" => Kind::Windscribe,
+            "11" => Kind::Tor,
+            "12" => Kind::Tor,
             _ => Kind::Tor,
         }
     }
@@ -1678,6 +1678,9 @@ pub(crate) struct Launched {
 /// Starts one engine and proves traffic flows through it. Used by every connect and by Auto's parallel tests.
 async fn launch_engine(kind: Kind, prefs: Prefs, store: &store::Store, say: Say<'_>) -> Result<Launched, String> {
     let tun_flag = prefs.tun && cfg!(not(target_os = "android"));
+    if matches!(kind, Kind::Firefox | Kind::Opera | Kind::Veepn | Kind::Mitm | Kind::Lantern | Kind::Windscribe) {
+        return Err("This method was removed from this build.".into());
+    }
     match kind {
         Kind::Tor => {
             say("Preparing Tor…".into());

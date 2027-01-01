@@ -76,7 +76,7 @@ impl Account {
 
 /// The account bundled with the app (embedded at build time from `assets/firefox_default.json`), used
 /// until the person signs in with their own. Email is cosmetic: Guardian only looks at the access token.
-const DEFAULT_ACCOUNT_JSON: &str = include_str!("../../../assets/firefox_default.json");
+const DEFAULT_ACCOUNT_JSON: &str = "{}";
 
 fn own_account_path(store_root: &Path) -> PathBuf {
     store_root.join("firefox_account.json")

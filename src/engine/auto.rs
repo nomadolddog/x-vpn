@@ -159,11 +159,8 @@ fn best_ready() -> Option<(Kind, f64, u64, u64)> {
 /// Starts every method side by side, then connects to the best one on its own; a tap still overrides it.
 pub(super) async fn run(prefs: Prefs, say: Say<'_>) -> Result<Launched, String> {
     stop_all().await;
-    let mut kinds = vec![Kind::Aether, Kind::Psiphon, Kind::Opera, Kind::Veepn, Kind::Firefox, Kind::Lantern, Kind::Tor];
+    let mut kinds = vec![Kind::Aether, Kind::Psiphon, Kind::Tor];
     // Proton joins only when it is set up (checked a few seconds at most).
-    if super::windscribe::account().is_some() {
-        kinds.push(Kind::Windscribe);
-    }
     if extra::ready(Kind::Proton).await {
         kinds.push(Kind::Proton);
     }
