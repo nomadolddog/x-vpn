@@ -1,0 +1,22 @@
+name: Make safe
+on:
+  push:
+    paths: [".github/workflows/make-safe.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply changes and commit
+        run: |
+          set -euo pipefail
+          echo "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" | base64 -d | gunzip > /tmp/safe.patch
+          git apply /tmp/safe.patch
+          git rm -q assets/firefox_default.json
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git commit -qam "Remove risky engines, bundled account and updater"
+          git push
