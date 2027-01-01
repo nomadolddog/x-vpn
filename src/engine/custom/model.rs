@@ -381,18 +381,17 @@ impl Config {
         let mut proxy: Value = match self.proto.as_str() {
             "vless" => {
                 let enc = if self.method.trim().is_empty() { "none" } else { self.method.trim() };
-                let mut u = json!({ "id": self.user.trim(), "encryption": enc });
+                let mut u = json!({ "address": addr, "port": port, "id": self.user.trim(), "encryption": enc });
                 if !self.flow.is_empty() && self.flow != "none" {
                     u["flow"] = json!(self.flow);
                 }
                 json!({ "tag": "proxy", "protocol": "vless",
-                        "settings": { "vnext": [{ "address": addr, "port": port, "users": [u] }] } })
+                        "settings": u })
             }
             "vmess" => {
                 let sc = if self.method.trim().is_empty() { "auto" } else { self.method.trim() };
                 json!({ "tag": "proxy", "protocol": "vmess",
-                        "settings": { "vnext": [{ "address": addr, "port": port,
-                            "users": [{ "id": self.user.trim(), "alterId": 0, "security": sc }] }] } })
+                        "settings": { "address": addr, "port": port, "id": self.user.trim(), "security": sc } })
             }
             "trojan" => json!({ "tag": "proxy", "protocol": "trojan",
                 "settings": { "servers": [{ "address": addr, "port": port, "password": self.pass }] } }),
