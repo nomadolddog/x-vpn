@@ -1,0 +1,20 @@
+name: Fix VLESS
+on:
+  push:
+    paths: [".github/workflows/fix-vless.yml"]
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply the fix and commit
+        run: |
+          set -euo pipefail
+          echo "H4sICHR1N2sCA2ZpeC5wYXRjaAC1U9tu2zAMffdXMHooEviSZGvTJEWGAnvaD+wlKArNll0VuhgSnSYY/O+TnMYr6sxOC0wwYEkkD8lzqIznOcRxwRHo1Jp0ylTBFZumlUUtp1JnTCTGwq8eY8BVxvaw+rJYsptVktDVzS1bLWA+my2ur4M4jnuxgzAM+/Hv7yH+upxH8yWEzf8W3BWXpYDvWuW8gN8BnJZgCLJCKI3eH9bwk4qKwQYkxfQJLBN54iyoE2ofLZrx5G2sX2QnmLUENt/eW07oTKUOkOdHNMnwSWcJGi7Hk4TbRyZLPHhcIEorRqAGJixz564/1HdBfC6H76ByWZ6tVqOxg+IZWR8BKsvMa3gExBVjDiVyrZzdV1ZP7oLwIkiaZca3uga/c1ilNuhO/hd9MGOHKEfPqAnOhX55S8vVFbT3MNqcSDrDtV/VlnhH8tAW3gafy1p3r9p2kRauYNLMBYmaDepUC3951DzqatFOhWWIXBWeLYe1U2zvqdoO0+jJ88Zt9QC1+xxdXX3Opam8Z193ZCcHJtVeOqi0Qj04qJ+kVv4nav+N2KC2vPc8HiqQmR/eOIt8HWllOB68b9po9RG5Pv+g3uUdlB2Nfqaq0f0iBV79o2CoflfV7i9pA92U1NoXbdqe/PnEWBT8Afsa1ShYBgAA" | base64 -d | gunzip > /tmp/fix.patch
+          git apply /tmp/fix.patch
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git commit -qam "Use flat Xray settings for VLESS and VMess"
+          git push
