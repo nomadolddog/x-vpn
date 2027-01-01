@@ -578,7 +578,7 @@ jobs:
           git clone -q https://github.com/artem-russkikh/wireproxy-awg awg && git -C awg checkout -q 84f4795ea76f9c3168a61e478d0fe0e5c3238308
           for d in ae-android/*/; do
             a="$(basename "$d")"
-            case "$a" in aarch64) g=arm64 ;; armv7) g=arm ;; x86_64) g=amd64 ;; *) continue ;; esac
+            case "$a" arm64) g=arm64 ;; armv7) g=arm ;; x86_64) g=amd64 ;; *) continue ;; esac
             CGO_ENABLED=0 GOOS=linux GOARCH=$g GOARM=7 go -C awg build -trimpath -ldflags '-s -w' -o "$GITHUB_WORKSPACE/$d/awg.bin" ./cmd/wireproxy
           done
       - name: Fetch Xray for Android
